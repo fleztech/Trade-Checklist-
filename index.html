@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PLX Trading App</title>
+  <style>
+    body { font-family: Arial; background:#0d1117; color:white; padding:20px; }
+    h1 { color: gold; }
+    .box { background:#161b22; padding:15px; margin:15px 0; border-radius:10px; }
+    input { padding:5px; margin:5px; }
+    button { padding:10px; background:gold; border:none; cursor:pointer; }
+  </style>
+</head>
+
+<body>
+
+<h1>📊 PLX Trading App</h1>
+
+<div class="box">
+<h2>✅ Trade Checklist</h2>
+<label><input type="checkbox"> Trend confirmed</label><br>
+<label><input type="checkbox"> S/R valid</label><br>
+<label><input type="checkbox"> Entry confirmation</label><br>
+<label><input type="checkbox"> Risk OK</label><br>
+<button onclick="checkTrade()">Check Trade</button>
+<p id="checkResult"></p>
+</div>
+
+<div class="box">
+<h2>💰 Risk Calculator</h2>
+Balance: <input id="balance" type="number"><br>
+Risk %: <input id="risk" type="number"><br>
+Stop Loss (pips): <input id="sl"><br>
+<button onclick="calcRisk()">Calculate</button>
+<p id="riskResult"></p>
+</div>
+
+<div class="box">
+<h2>📈 Pips Calculator</h2>
+Entry Price: <input id="entry"><br>
+Exit Price: <input id="exit"><br>
+<button onclick="calcPips()">Calculate Pips</button>
+<p id="pipsResult"></p>
+</div>
+
+<div class="box">
+<h2>⚖️ Lot Size Calculator</h2>
+Risk Amount: <input id="riskAmt"><br>
+Stop Loss (pips): <input id="slPips"><br>
+<button onclick="calcLot()">Calculate Lot Size</button>
+<p id="lotResult"></p>
+</div>
+
+<div class="box">
+<h2>📊 Margin Calculator</h2>
+Lot Size: <input id="lot"><br>
+Leverage: <input id="lev"><br>
+<button onclick="calcMargin()">Calculate Margin</button>
+<p id="marginResult"></p>
+</div>
+
+<script>
+function checkTrade(){
+ let boxes=document.querySelectorAll("input[type='checkbox']");
+ let ok=true;
+ boxes.forEach(b=>{ if(!b.checked){ ok=false; } });
+ document.getElementById("checkResult").innerText = ok ? "✅ Trade Allowed" : "❌ Do NOT Trade";
+}
+
+function calcRisk(){
+ let bal=document.getElementById("balance").value;
+ let risk=document.getElementById("risk").value;
+ let sl=document.getElementById("sl").value;
+ let riskAmt = (bal * risk)/100;
+ document.getElementById("riskResult").innerText = "Risk Amount: $" + riskAmt;
+}
+
+function calcPips(){
+ let entry=document.getElementById("entry").value;
+ let exit=document.getElementById("exit").value;
+ let pips = (exit - entry)*10000;
+ document.getElementById("pipsResult").innerText = "Pips: " + pips;
+}
+
+function calcLot(){
+ let risk=document.getElementById("riskAmt").value;
+ let sl=document.getElementById("slPips").value;
+ let lot = risk / (sl * 10);
+ document.getElementById("lotResult").innerText = "Lot Size: " + lot.toFixed(2);
+}
+
+function calcMargin(){
+ let lot=document.getElementById("lot").value;
+ let lev=document.getElementById("lev").value;
+ let margin = (lot * 100000)/lev;
+ document.getElementById("marginResult").innerText = "Margin: $" + margin;
+}
+</script>
+
+</body>
+</html>
